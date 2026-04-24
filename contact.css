@@ -14,17 +14,26 @@
 
 body { background: var(--bg-light); color: var(--text-main); line-height: 1.6; padding-top: 80px; }
 
-/* Navbar */
+/* ================= ĐIỀU HƯỚNG (NAVBAR) CHUẨN ================= */
 nav {
     position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
     display: flex; justify-content: space-between; align-items: center;
-    background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000;
+    background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-nav .logo { font-weight: 700; color: var(--primary); text-decoration: none; font-size: 1.5rem; letter-spacing: 1px;}
-nav ul { display: flex; list-style: none; gap: 2rem; }
-nav ul li a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.9rem; text-transform: uppercase;}
-nav ul li a.active { color: var(--secondary); border-bottom: 2px solid var(--secondary); }
-nav ul li a:hover { color: var(--secondary); }
+nav .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); letter-spacing: 2px; text-decoration: none; }
+nav ul { display: flex; list-style: none; gap: 2.5rem; }
+nav ul li a {
+    text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.9rem; text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; padding-bottom: 5px;
+}
+nav ul li a::after {
+    content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0;
+    background-color: var(--secondary); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+nav ul li a:hover::after, nav ul li a.active::after { width: 100%; }
+nav ul li a:hover, nav ul li a.active { color: var(--secondary); }
 
 /* Header */
 .page-header {
@@ -115,4 +124,24 @@ footer { text-align: center; padding: 2rem; color: #888; background: #1a202c; bo
     .contact-form-wrapper, .contact-info-wrapper { padding: 3rem 2rem; }
     .form-row { flex-direction: column; gap: 1.5rem; }
     nav ul { display: none; }
+}
+/* ================= HIỆU ỨNG CHUYỂN TRANG 3D ================= */
+/* Trạng thái mặc định của toàn bộ trang */
+body {
+    opacity: 1;
+    transform: perspective(1500px) rotateY(0deg) scale(1);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+}
+
+/* Hiệu ứng khi mới Load vào trang (Lật 3D từ ngoài vào) */
+body.page-enter {
+    opacity: 0;
+    transform: perspective(1500px) rotateY(15deg) scale(0.9);
+}
+
+/* Hiệu ứng khi Click rời khỏi trang (Lật 3D chìm ra sau) */
+body.page-leave {
+    opacity: 0;
+    transform: perspective(1500px) rotateY(-15deg) scale(0.9);
+    pointer-events: none; /* Khóa click chuột khi đang chuyển trang */
 }

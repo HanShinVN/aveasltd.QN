@@ -11,7 +11,9 @@
 <body>
 
     <nav id="navbar">
-        <a href="index.html" class="logo">AVEAS</a>
+        <a href="index.html" class="logo">
+            <img src="media/logo.png" alt="AVEAS Logo" style="height: 45px; vertical-align: middle;">
+        </a>
         <ul>
             <li><a href="index.html">Trang chủ</a></li>
             <li><a href="projects.html">Sản phẩm & Dự án</a></li>
@@ -25,51 +27,29 @@
     <header class="page-header">
         <div class="container">
             <h1 class="reveal">Kết nối với AVEAS</h1>
-            <p class="reveal">Bắt đầu dự án nội thất tiếp theo của bạn cùng đội ngũ chuyên gia của chúng tôi.</p>
+            <p class="reveal">Bắt đầu dự án tiếp theo của bạn cùng đội ngũ chuyên gia.</p>
         </div>
     </header>
 
     <section class="contact-section">
         <div class="contact-container">
-            
             <div class="contact-form-wrapper reveal">
                 <h2>Gửi yêu cầu báo giá</h2>
-                <p>Vui lòng cung cấp chi tiết về dự án của bạn, chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.</p>
-                
                 <form id="contactForm" class="b2b-form">
                     <div class="form-row">
                         <div class="input-group">
                             <label for="fullname">Họ và Tên *</label>
-                            <input type="text" id="fullname" required placeholder="Nhập họ tên của bạn">
+                            <input type="text" id="fullname" required>
                         </div>
                         <div class="input-group">
-                            <label for="company">Tên Công ty / Tổ chức</label>
-                            <input type="text" id="company" placeholder="Tên doanh nghiệp của bạn">
+                            <label for="company">Tên Công ty</label>
+                            <input type="text" id="company">
                         </div>
                     </div>
-                    
-                    <div class="form-row">
-                        <div class="input-group">
-                            <label for="email">Email công việc *</label>
-                            <input type="email" id="email" required placeholder="name@company.com">
-                        </div>
-                        <div class="input-group">
-                            <label for="service">Bạn quan tâm đến dịch vụ nào?</label>
-                            <select id="service" required>
-                                <option value="" disabled selected>-- Chọn dịch vụ --</option>
-                                <option value="oem">Sản xuất OEM/ODM</option>
-                                <option value="sourcing">Tìm kiếm nguồn hàng (Sourcing)</option>
-                                <option value="design">Thiết kế & Tạo mẫu</option>
-                                <option value="other">Vấn đề khác</option>
-                            </select>
-                        </div>
-                    </div>
-
                     <div class="input-group">
-                        <label for="message">Chi tiết dự án / Yêu cầu *</label>
-                        <textarea id="message" rows="5" required placeholder="Mô tả ngắn gọn về sản phẩm, số lượng dự kiến, hoặc tiêu chuẩn cần đạt..."></textarea>
+                        <label for="message">Yêu cầu dự án *</label>
+                        <textarea id="message" rows="5" required></textarea>
                     </div>
-
                     <button type="submit" class="btn submit-btn">
                         <span>Gửi Yêu Cầu</span>
                         <i class="fa-solid fa-paper-plane"></i>
@@ -78,63 +58,24 @@
                 </form>
             </div>
 
-            <div class="contact-info-wrapper reveal" style="transition-delay: 0.2s;">
-                <h2>Trụ sở & Văn phòng</h2>
-                
-                <div class="info-card">
-                    <div class="info-item">
-                        <i class="fa-solid fa-envelope"></i>
-                        <div>
-                            <strong>Email</strong>
-                            <p>contact@aveasltd.com</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-phone"></i>
-                        <div>
-                            <strong>Điện thoại</strong>
-                            <p>+84 28 xxxx xxxx</p>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="contact-info-wrapper reveal">
+                <h2>Văn phòng đại diện</h2>
                 <div class="office-locations">
                     <div class="office">
                         <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Văn phòng Việt Nam (HQ)</strong>
-                            <p>Quận 1, TP. Hồ Chí Minh, Việt Nam</p>
-                        </div>
+                        <div><strong>Việt Nam (HQ)</strong><p>TP. Hồ Chí Minh</p></div>
                     </div>
                     <div class="office">
                         <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Văn phòng Indonesia</strong>
-                            <p>Jepara, Central Java, Indonesia</p>
-                        </div>
+                        <div><strong>Indonesia</strong><p>Central Java</p></div>
                     </div>
-                    <div class="office">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Văn phòng Trung Quốc</strong>
-                            <p>Quảng Châu, Quảng Đông, Trung Quốc</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="map-container">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.467812558459!2d106.69916291533423!3d10.775424992322306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4743648f3d%3A0x16ce95918cb14834!2sDistrict%201%2C%20Ho%20Chi%20Minh%20City%2C%20Vietnam!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s" 
-                        width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
                 </div>
             </div>
-
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 AVEAS LTD. FSC™ Certified Company. All Rights Reserved.</p>
+        <p>© 2026 AVEAS LTD. <img src="media/FSC.png" alt="FSC Logo" style="height: 1.2em; vertical-align: middle; margin-top: -3px; margin-right: 4px;">FSC™ Certified Company.</p>
     </footer>
 
     <script src="contact.js"></script>
