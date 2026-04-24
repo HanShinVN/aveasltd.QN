@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVEAS | Products & Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo">AVEAS</a>
+        <ul>
+            <li><a href="index.html#home">Trang chủ</a></li>
+            <li><a href="projects.html" class="active">Sản phẩm & Dự án</a></li>
+            <li><a href="index.html#contact">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="reveal">Danh mục & Dự án</h1>
+            <p class="reveal">Khám phá các giải pháp nội thất và những dự án quốc tế tiêu biểu của chúng tôi.</p>
+        </div>
+    </header>
+
+    <section class="portfolio-section">
+        <div class="filter-container reveal">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="indoor">Nội thất trong nhà</button>
+            <button class="filter-btn" data-filter="outdoor">Nội thất ngoài trời</button>
+            <button class="filter-btn" data-filter="project">Dự án tiêu biểu</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+            <div class="project-card reveal" data-category="outdoor">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=600&q=80" alt="Outdoor Set">
+                    <div class="overlay">
+                        <span class="category">Outdoor</span>
+                        <h3>Teak Garden Set</h3>
+                        <p>Gỗ Teak cao cấp chịu thời tiết.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal" data-category="indoor">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc2f51ac9?auto=format&fit=crop&w=600&q=80" alt="Indoor Dining">
+                    <div class="overlay">
+                        <span class="category">Indoor</span>
+                        <h3>Minimalist Dining Table</h3>
+                        <p>Thiết kế hiện đại cho không gian nhỏ.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal" data-category="project">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Resort Project">
+                    <div class="overlay">
+                        <span class="category">Project</span>
+                        <h3>Luxury Resort Nha Trang</h3>
+                        <p>Cung cấp trọn gói nội thất ngoài trời.</p>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AVEAS LTD. FSC™ Certified Company.</p>
+    </footer>
+
+    <script src="projects.js"></script>
+</body>
+</html>

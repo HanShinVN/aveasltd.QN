@@ -1,0 +1,106 @@
+:root {
+    --primary: #1a365d;
+    --secondary: #2b6cb0;
+    --accent: #48bb78;
+    --text-main: #333;
+    --text-light: #666;
+    --bg-light: #f7fafc;
+    --transition: all 0.4s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+body { background: var(--bg-light); padding-top: 80px; color: var(--text-main); line-height: 1.7; }
+
+/* Navbar reuse */
+nav {
+    position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000;
+}
+nav .logo { font-weight: 700; color: var(--primary); text-decoration: none; font-size: 1.5rem; letter-spacing: 2px;}
+nav ul { display: flex; list-style: none; gap: 2.5rem; }
+nav ul li a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+nav ul li a.active { color: var(--secondary); border-bottom: 2px solid var(--secondary); }
+
+/* Header */
+.page-header {
+    background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1504917595217-d4ce5eb96784?auto=format&fit=crop&w=1920&q=80') center/cover;
+    color: white;
+    padding: 7rem 5%;
+    text-align: center;
+}
+.page-header h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+.page-header p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; color: #e2e8f0; }
+
+/* Expertise Section (Zig-zag Layout) */
+.expertise-section { padding: 5rem 10%; background: white; }
+
+.expertise-row {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    margin-bottom: 8rem;
+}
+.expertise-row.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Cột hình ảnh */
+.expertise-image { flex: 1; }
+.expertise-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transition: var(--transition);
+}
+.expertise-image:hover img { transform: translateY(-10px); box-shadow: 0 30px 50px rgba(0,0,0,0.15); }
+
+/* Cột nội dung */
+.expertise-content { flex: 1; }
+.icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px; height: 60px;
+    background: rgba(43, 108, 176, 0.1);
+    color: var(--secondary);
+    border-radius: 12px;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+.expertise-content h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 1rem; }
+.expertise-content p { color: var(--text-light); margin-bottom: 2rem; font-size: 1.05rem; }
+
+/* Danh sách tính năng (Bullet points) */
+.feature-list { list-style: none; }
+.feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+.feature-list li i { color: var(--accent); margin-top: 5px; }
+
+/* Button & Footer */
+.btn {
+    display: inline-block; padding: 15px 35px; background: var(--accent); color: white;
+    text-decoration: none; font-weight: 600; border-radius: 30px; text-transform: uppercase;
+    transition: var(--transition); margin-top: 1rem;
+}
+.btn:hover { background: #38a169; transform: translateY(-3px); }
+
+footer { background: #1a202c; text-align: center; padding: 5rem 10% 2rem; border-top: 1px solid #eee; }
+
+/* Animation */
+.reveal { opacity: 0; transform: translateY(40px); transition: 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Responsive (Mobile/Tablet) */
+@media (max-width: 992px) {
+    .expertise-row, .expertise-row.reverse { flex-direction: column; gap: 3rem; margin-bottom: 5rem;}
+    .page-header h1 { font-size: 2.5rem; }
+    .expertise-content h2 { font-size: 1.8rem; }
+    nav ul { display: none; }
+}
