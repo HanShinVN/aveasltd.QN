@@ -3,78 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AVEAS | Truyền thông & Tin tức</title>
+    <title>AVEAS | Tin tức & Truyền thông</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="common.css">
     <link rel="stylesheet" href="medias.css">
 </head>
 <body>
 
     <nav id="navbar">
         <a href="index.html" class="logo">
-            <img src="media/logo.png" alt="AVEAS Logo" style="height: 45px; vertical-align: middle;">
+            <img src="media/logo.png" alt="AVEAS Logo">
         </a>
-        <ul>
-            <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="projects.html">Sản phẩm & Dự án</a></li>
-            <li><a href="services.html">Dịch vụ</a></li>
-            <li><a href="about.html">Về chúng tôi</a></li>
-            <li><a href="medias.html" class="active">Tin tức</a></li>
-            <li><a href="contact.html">Liên hệ</a></li>
+        <ul id="nav-list">
+            <li><a href="index.html" data-i18n="nav_home">Trang chủ</a></li>
+            <li><a href="projects.html" data-i18n="nav_projects">Sản phẩm & Dự án</a></li>
+            <li><a href="services.html" data-i18n="nav_services">Dịch vụ</a></li>
+            <li><a href="about.html" data-i18n="nav_about">Về chúng tôi</a></li>
+            <li><a href="medias.html" class="active" data-i18n="nav_news">Tin tức</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Liên hệ</a></li>
         </ul>
+        <div class="nav-right">
+            <div class="lang-switcher">
+                <i class="fa-solid fa-globe"></i>
+                <select id="langSelect">
+                    <option value="vi">VN</option>
+                    <option value="en">EN</option>
+                    <option value="zh">CN</option>
+                </select>
+            </div>
+            <div class="menu-toggle" id="mobileMenu"><i class="fa-solid fa-bars"></i></div>
+        </div>
     </nav>
 
     <header class="page-header">
-        <div class="container">
-            <h1 class="reveal">Truyền thông & Cập nhật</h1>
-            <p class="reveal">Tin tức mới nhất về hoạt động sản xuất và triển lãm.</p>
+        <div class="container reveal">
+            <h1 data-i18n="media_title">Tin tức & Truyền thông</h1>
+            <p data-i18n="media_desc">Cập nhật những thông tin mới nhất về thị trường, dự án và hoạt động của AVEAS.</p>
         </div>
     </header>
 
-    <section class="featured-post reveal">
-        <div class="featured-image">
-            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80" alt="Exhibition">
-        </div>
-        <div class="featured-content">
-            <span class="category">Sự kiện</span>
-            <h2>Tham dự Hội chợ Quốc tế VIFA EXPO 2026</h2>
-            <p>Chúng tôi tự hào mang đến bộ sưu tập nội thất ngoài trời mới nhất sử dụng gỗ <img src="media/FSC.png" alt="FSC Logo" style="height: 1.2em; vertical-align: middle; margin-top: -3px; margin-right: 4px;">FSC™.</p>
-            <a href="#" class="read-more">Đọc toàn bộ <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-    </section>
-
-    <section class="news-section">
-        <div class="news-grid">
-            <article class="news-card reveal">
-                <div class="card-img">
-                    <img src="https://images.unsplash.com/photo-1504917595217-d4ce5eb96784?auto=format&fit=crop&w=600&q=80" alt="Factory">
-                    <span class="tag">Hoạt động</span>
-                </div>
-                <div class="card-body">
-                    <h3>Mở rộng năng lực sản xuất tại Indonesia</h3>
-                    <p>Dây chuyền mới giúp tăng 30% công suất sản xuất đồ gỗ nội thất.</p>
-                    <div class="card-footer">
-                        <span class="date">15/04/2026</span>
+    <section class="news-section section">
+        <div class="container">
+            <div class="news-grid">
+                
+                <article class="news-card reveal">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Outdoor Trends">
+                        <span class="news-date">15 / 05 / 2026</span>
                     </div>
-                </div>
-            </article>
-        </div>
-    </section>
+                    <div class="news-content">
+                        <h3 data-i18n="news_1_title">Xu hướng Nội thất Ngoài trời 2026</h3>
+                        <p data-i18n="news_1_desc">Khám phá các vật liệu bền vững đang định hình lại không gian sống ngoài trời trong năm nay.</p>
+                        <a href="#" class="read-more" data-i18n="read_more">Đọc tiếp <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
 
-    <section class="newsletter-section reveal">
-        <div class="newsletter-content">
-            <h2>Đăng ký nhận thông tin</h2>
-            <form class="newsletter-form">
-                <input type="email" placeholder="Email công ty..." required>
-                <button type="submit" class="btn">Đăng ký</button>
-            </form>
+                <article class="news-card reveal">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&w=600&q=80" alt="Business Meeting">
+                        <span class="news-date">02 / 05 / 2026</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 data-i18n="news_2_title">AVEAS mở rộng đối tác tại Châu Âu</h3>
+                        <p data-i18n="news_2_desc">Cột mốc mới trong việc đẩy mạnh chuỗi cung ứng sản phẩm gỗ FSC vào thị trường EU.</p>
+                        <a href="#" class="read-more" data-i18n="read_more">Đọc tiếp <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="news-card reveal">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Quality Control">
+                        <span class="news-date">20 / 04 / 2026</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 data-i18n="news_3_title">Tối ưu hóa Quy trình QC tại nhà máy</h3>
+                        <p data-i18n="news_3_desc">Áp dụng tiêu chuẩn kiểm định mới giúp giảm thiểu tỷ lệ lỗi xuống mức thấp kỷ lục.</p>
+                        <a href="#" class="read-more" data-i18n="read_more">Đọc tiếp <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+            </div>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 AVEAS LTD. All Rights Reserved.</p>
+        <div class="copyright">
+            <p data-i18n="footer_copy">© 2026 AVEAS LTD. All Rights Reserved.</p>
+        </div>
     </footer>
 
-    <script src="medias.js"></script>
+    <script src="translations.js"></script>
+    <script src="common.js"></script>
 </body>
 </html>

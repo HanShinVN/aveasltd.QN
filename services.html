@@ -3,74 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AVEAS | Services & Expertise</title>
+    <title>AVEAS | Dịch vụ</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="common.css">
     <link rel="stylesheet" href="services.css">
 </head>
 <body>
 
     <nav id="navbar">
         <a href="index.html" class="logo">
-            <img src="media/logo.png" alt="AVEAS Logo" style="height: 45px; vertical-align: middle;">
+            <img src="media/logo.png" alt="AVEAS Logo">
         </a>
-        <ul>
-            <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="projects.html">Sản phẩm & Dự án</a></li>
-            <li><a href="services.html" class="active">Dịch vụ</a></li>
-            <li><a href="about.html">Về chúng tôi</a></li>
-            <li><a href="medias.html">Tin tức</a></li>
-            <li><a href="contact.html">Liên hệ</a></li>
+        <ul id="nav-list">
+            <li><a href="index.html" data-i18n="nav_home">Trang chủ</a></li>
+            <li><a href="projects.html" data-i18n="nav_projects">Sản phẩm & Dự án</a></li>
+            <li><a href="services.html" class="active" data-i18n="nav_services">Dịch vụ</a></li>
+            <li><a href="about.html" data-i18n="nav_about">Về chúng tôi</a></li>
+            <li><a href="medias.html" data-i18n="nav_news">Tin tức</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Liên hệ</a></li>
         </ul>
+        <div class="nav-right">
+            <div class="lang-switcher">
+                <i class="fa-solid fa-globe"></i>
+                <select id="langSelect">
+                    <option value="vi">VN</option>
+                    <option value="en">EN</option>
+                    <option value="zh">CN</option>
+                </select>
+            </div>
+            <div class="menu-toggle" id="mobileMenu"><i class="fa-solid fa-bars"></i></div>
+        </div>
     </nav>
 
     <header class="page-header">
-        <div class="container">
-            <h1 class="reveal">Chuyên môn & Dịch vụ</h1>
-            <p class="reveal">Giải pháp toàn diện từ thiết kế đến tay người tiêu dùng.</p>
+        <div class="container reveal">
+            <h1 data-i18n="srv_title">Dịch vụ của chúng tôi</h1>
+            <p data-i18n="srv_desc">Giải pháp toàn diện từ ý tưởng ban đầu đến sản phẩm hoàn thiện.</p>
         </div>
     </header>
 
-    <section class="expertise-section">
-        <div class="expertise-row reveal">
-            <div class="expertise-image">
-                <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80" alt="Design">
-            </div>
-            <div class="expertise-content">
-                <div class="icon-box"><i class="fa-solid fa-pen-nib"></i></div>
-                <h2>Thiết kế & Tạo mẫu</h2>
-                <p>Chúng tôi biến ý tưởng thành các bản mẫu thực tế với độ chính xác cao nhất.</p>
-                <ul class="feature-list">
-                    <li><i class="fa-solid fa-check"></i> Bản vẽ kỹ thuật 2D/3D.</li>
-                    <li><i class="fa-solid fa-check"></i> Lựa chọn vật liệu bền vững.</li>
-                    <li><i class="fa-solid fa-check"></i> Đánh giá công năng sản phẩm.</li>
-                </ul>
-            </div>
-        </div>
+    <section class="services-section section">
+        <div class="container">
+            <div class="services-grid">
+                
+                <div class="service-card reveal">
+                    <div class="icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3 data-i18n="srv_design">Thiết kế & Phát triển (R&D)</h3>
+                    <p data-i18n="srv_design_desc">Hiện thực hóa ý tưởng thông qua bản vẽ 3D, tối ưu hóa kỹ thuật và tạo mẫu nhanh chóng.</p>
+                </div>
 
-        <div class="expertise-row reverse reveal">
-            <div class="expertise-image">
-                <img src="https://images.unsplash.com/photo-1504917595217-d4ce5eb96784?auto=format&fit=crop&w=800&q=80" alt="Manufacturing">
-            </div>
-            <div class="expertise-content">
-                <div class="icon-box"><i class="fa-solid fa-industry"></i></div>
-                <h2>Sản xuất chuyên nghiệp</h2>
-                <p>Mạng lưới nhà máy chiến lược tại Việt Nam, Indonesia và Trung Quốc.</p>
-                <ul class="feature-list">
-                    <li><i class="fa-solid fa-check"></i> Kiểm toán nhà máy định kỳ.</li>
-                    <li><i class="fa-solid fa-check"></i> Tuân thủ tiêu chuẩn môi trường.</li>
-                    <li><i class="fa-solid fa-check"></i> Năng lực sản xuất quy mô lớn.</li>
-                </ul>
+                <div class="service-card reveal">
+                    <div class="icon"><i class="fa-solid fa-industry"></i></div>
+                    <h3 data-i18n="srv_mfg">Sản xuất Hàng loạt</h3>
+                    <p data-i18n="srv_mfg_desc">Sản xuất quy mô lớn với độ chính xác cao tại các nhà máy ở Việt Nam, Indonesia và Trung Quốc.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h3 data-i18n="srv_qc">Kiểm soát Chất lượng (QC)</h3>
+                    <p data-i18n="srv_qc_desc">Quy trình kiểm tra đa lớp đảm bảo mọi sản phẩm đều đạt tiêu chuẩn quốc tế trước khi xuất xưởng.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="icon"><i class="fa-solid fa-ship"></i></div>
+                    <h3 data-i18n="srv_logistics">Chuỗi Cung ứng & Vận chuyển</h3>
+                    <p data-i18n="srv_logistics_desc">Tối ưu hóa quy trình đóng gói, quản lý kho bãi và vận chuyển toàn cầu đúng tiến độ.</p>
+                </div>
+
             </div>
         </div>
     </section>
 
     <footer>
-        <h2 class="reveal" style="color: white; margin-bottom: 1rem;">Sẵn sàng để hợp tác?</h2>
-        <a href="contact.html" class="btn reveal">Liên hệ với chuyên gia</a>
-        <p style="margin-top: 3rem; color: #888;">&copy; 2026 AVEAS LTD. <img src="media/FSC.png" alt="FSC Logo" style="height: 1.2em; vertical-align: middle; margin-top: -3px; margin-right: 4px;">FSC™ Certified Company.</p>
+        <div class="footer-content reveal">
+            <h2 data-i18n="footer_ready">Bạn sẵn sàng kiến tạo dự án mới?</h2>
+            <a href="contact.html" class="btn" style="background: white; color: var(--primary); padding: 10px 25px; text-decoration: none; border-radius: 30px; font-weight: bold; margin-top: 15px; display: inline-block;" data-i18n="nav_contact">Liên hệ</a>
+        </div>
+        <div class="copyright" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p data-i18n="footer_copy">© 2026 AVEAS LTD. All Rights Reserved.</p>
+        </div>
     </footer>
 
-    <script src="services.js"></script>
+    <script src="translations.js"></script>
+    <script src="common.js"></script>
 </body>
 </html>

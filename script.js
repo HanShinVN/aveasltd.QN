@@ -79,3 +79,54 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.remove('page-leave');
         }
     });
+
+/* ================= script.js (Dành riêng cho Trang chủ) ================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // ================= HIỆU ỨNG NHẢY SỐ (COUNTER ANIMATION) =================
+    const counters = document.querySelectorAll('.counter');
+    const statsSection = document.getElementById('stats-section');
+    let animated = false; // Biến cờ để đảm bảo hiệu ứng chỉ chạy 1 lần duy nhất
+
+    if (statsSection && counters.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+            const entry = entries[0];
+            
+            // Kích hoạt khi phần tử xuất hiện trên màn hình và chưa chạy hiệu ứng
+            if (entry.isIntersecting && !animated) {
+                animated = true; // Khóa lại không cho chạy lại khi cuộn lên cuộn xuống
+                
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000; // Thời gian chạy hiệu ứng (2000ms = 2 giây)
+                    const startTime = performance.now();
+
+                    const updateCounter = (currentTime) => {
+                        const elapsedTime = currentTime - startTime;
+                        const progress = Math.min(elapsedTime / duration, 1);
+                        
+                        // Hiệu ứng ease-out (chạy số nhanh lúc đầu và chậm dần về cuối)
+                        const easeOutProgress = progress * (2 - progress);
+                        
+                        // Cập nhật con số hiển thị
+                        counter.innerText = Math.floor(easeOutProgress * target);
+
+                        // Nếu chưa hết thời gian thì tiếp tục gọi lại vòng lặp
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = target; // Đảm bảo kết thúc đúng số đích
+                        }
+                    };
+                    
+                    // Bắt đầu vòng lặp animation
+                    requestAnimationFrame(updateCounter);
+                });
+            }
+        }, { threshold: 0.5 }); // Kích hoạt khi người dùng cuộn đến 50% khu vực chứa các con số
+
+        observer.observe(statsSection);
+    }
+
+});
